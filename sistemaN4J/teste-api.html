@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teste API</title>
+</head>
+<body>
+    <h1>Teste de Conexão API</h1>
+    <button onclick="testarConexao()">Testar API</button>
+    <div id="resultado"></div>
+
+    <script>
+        const API = "http://127.0.0.1:8000";
+        
+        async function testarConexao() {
+            const resultado = document.getElementById('resultado');
+            resultado.innerHTML = 'Testando...';
+            
+            try {
+                console.log('Fazendo requisição para:', API + '/health');
+                
+                const response = await fetch(API + '/health', {
+                    method: 'GET',
+                    mode: 'cors',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                console.log('Status:', response.status);
+                console.log('Headers:', response.headers);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log('Dados:', data);
+                
+                resultado.innerHTML = `
+                    <h2>✅ Sucesso!</h2>
+                    <p>Status: ${response.status}</p>
+                    <p>Resposta: ${JSON.stringify(data, null, 2)}</p>
+                `;
+                
+            } catch (error) {
+                console.error('Erro:', error);
+                resultado.innerHTML = `
+                    <h2>❌ Erro!</h2>
+                    <p>Erro: ${error.message}</p>
+                    <p>Verifique o console para mais detalhes</p>
+                `;
+            }
+        }
+        
+        // Testar automaticamente ao carregar
+        window.onload = () => {
+            setTimeout(testarConexao, 1000);
+        };
+    </script>
+</body>
+</html>

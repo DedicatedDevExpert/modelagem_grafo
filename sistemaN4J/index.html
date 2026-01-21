@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>NeoMusic</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --c1:#40ffdc;
+  --c2:#00a9d4;
+  --c3:#1c3166;
+  --c4:#240047;
+  --c5:#1c0021;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter}
+
+body{
+  background:linear-gradient(135deg,var(--c5),var(--c4));
+  color:white;
+  display:flex;
+  height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  background:rgba(28,0,33,0.95);
+  padding:25px;
+  border-right:1px solid var(--c3);
+}
+
+.logo{
+  font-size:22px;
+  font-weight:700;
+  color:var(--c1);
+  margin-bottom:40px;
+}
+
+.menu a{
+  display:block;
+  color:#ccc;
+  text-decoration:none;
+  padding:12px;
+  border-radius:8px;
+  margin-bottom:10px;
+  transition:.3s;
+  cursor:pointer;
+}
+
+.menu a:hover{
+  background:var(--c3);
+  color:var(--c1);
+}
+
+/* MAIN */
+.main{
+  flex:1;
+  padding:40px;
+}
+
+.header{
+  font-size:26px;
+  margin-bottom:10px;
+}
+
+.count-info{
+  font-size:14px;
+  color:var(--c2);
+  margin-bottom:20px;
+}
+
+.recommendations{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:20px;
+}
+
+/* MUSIC CARD */
+.card{
+  background:linear-gradient(160deg,var(--c3),var(--c4));
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 0 20px rgba(64,255,220,0.15);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 25px rgba(64,255,220,0.35);
+}
+
+.card h3{
+  color:var(--c1);
+  margin-bottom:8px;
+}
+
+.card p{
+  font-size:14px;
+  color:#ccc;
+}
+
+.info{
+  margin-top:15px;
+  background:var(--c1);
+  color:#000;
+  border:none;
+  padding:10px;
+  width:100%;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.info:hover{
+  background:var(--c2);
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <div class="logo">🎧 NeoMusic</div>
+  <div class="menu">
+    <a onclick="mostrarBusca()">🔍 Buscar</a>
+    <a onclick="minhasMusicas()">🎵 Minhas Músicas</a>
+    <a onclick="carregarRecomendacoes()">⭐ Recomendações</a>
+    <a onclick="mostrarArtistas()">🎤 Artistas</a>
+  </div>
+</div>
+
+<div class="main">
+  <div class="header" id="titulo">Buscar Músicas</div>
+  <div class="count-info" id="count-info">Digite o nome de uma música ou artista para começar</div>
+  
+  <!-- Campo de busca de música -->
+  <div id="busca-musica" style="margin-bottom: 30px;">
+    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+      <input type="text" id="inputMusica" placeholder="Nome da música..." 
+             style="flex: 1; padding: 12px; border: 1px solid var(--c3); border-radius: 8px; background: rgba(28,0,33,0.8); color: white; font-size: 14px;" 
+             onkeypress="if(event.key==='Enter') buscarMusicaRapida()">
+      <input type="text" id="inputArtista" placeholder="Artista (opcional)..." 
+             style="flex: 1; padding: 12px; border: 1px solid var(--c3); border-radius: 8px; background: rgba(28,0,33,0.8); color: white; font-size: 14px;" 
+             onkeypress="if(event.key==='Enter') buscarMusicaRapida()">
+      <button onclick="buscarMusicaRapida()" 
+              style="background: var(--c1); color: #000; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; cursor: pointer;">
+        🔍 Buscar
+      </button>
+    </div>
+  </div>
+  
+  <!-- Campo de busca de artista -->
+  <div id="busca-artista" style="margin-bottom: 30px; display: none;">
+    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+      <input type="text" id="inputArtistaOnly" placeholder="Nome do artista..." 
+             style="flex: 1; padding: 12px; border: 1px solid var(--c3); border-radius: 8px; background: rgba(28,0,33,0.8); color: white; font-size: 14px;" 
+             onkeypress="if(event.key==='Enter') buscarArtistaRapido()">
+      <button onclick="buscarArtistaRapido()" 
+              style="background: var(--c1); color: #000; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; cursor: pointer;">
+        🎤 Buscar Artista
+      </button>
+    </div>
+  </div>
+  
+  <div class="recommendations" id="list">
+    <div style="display: flex; align-items: center; justify-content: center; padding: 60px; background: rgba(64,255,220,0.05); border-radius: 16px; border: 1px solid rgba(64,255,220,0.1);">
+      <div style="text-align: center;">
+        <div style="font-size: 64px; margin-bottom: 20px; filter: drop-shadow(0 0 20px rgba(64,255,220,0.3));">🎵</div>
+        <p style="color: var(--c2); font-size: 14px; margin: 0; opacity: 0.8;">50.000+ músicas com preview do Spotify</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
